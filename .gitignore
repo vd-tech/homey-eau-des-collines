@@ -7,3 +7,4 @@ env.json
 *.pdf
 *.zip
 .DS_Store
+*.cred

@@ -1,6 +1,6 @@
 # Eau des Collines for Homey Pro
 
-Independent community project by VDTech. This early developer preview imports daily readings and invoice totals locally. It has no affiliation with Eau des Collines and does not sign in to the utility, collect credentials, poll the portal or make payments. No Homey App Store release yet.
+Independent community project by VDTech. This early developer preview imports daily readings and invoice totals locally. An optional [Linux companion](companion/README.md) can automate imports on a Homey Self-Hosted Server. The Homey app has no affiliation with Eau des Collines and does not sign in to the utility, collect credentials, poll the portal or make payments. No Homey App Store release yet.
 
 ## Try it
 
@@ -26,7 +26,7 @@ The **Import a water reading** Then card accepts either format from a trusted Fl
 
 ## En français
 
-Ajoutez le **Compteur d’eau** dans Homey Pro. Dans **Ma consommation**, cliquez sur **Afficher les données** et copiez une seule ligne réelle en m³. Collez-la dans les paramètres avancés du compteur puis enregistrez. Pour ajouter le montant TTC de la dernière facture, utilisez le JSON ci-dessus. La carte **Importer un relevé** accepte les deux formats. L’import est manuel ou déclenché par un Flow. Aucune connexion automatique au fournisseur.
+Ajoutez le **Compteur d’eau** dans Homey Pro. Dans **Ma consommation**, cliquez sur **Afficher les données** et copiez une seule ligne réelle en m³. Collez-la dans les paramètres avancés du compteur puis enregistrez. Pour ajouter le montant TTC de la dernière facture, utilisez le JSON ci-dessus. La carte **Importer un relevé** accepte les deux formats. L’import est manuel ou déclenché par un Flow. Le module Linux facultatif permet une synchronisation quotidienne sur Homey Self-Hosted Server.
 
 ## Development
 

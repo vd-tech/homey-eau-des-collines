@@ -11,3 +11,7 @@ updates:
     groups:
       tooling:
         update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /companion
+    schedule:
+      interval: weekly

@@ -40,7 +40,8 @@
       "units": {
         "en": "L"
       },
-      "decimals": 0
+      "decimals": 0,
+      "icon": "/assets/capabilities/daily_litres.svg"
     },
     "invoice_eur": {
       "title": {
@@ -54,7 +55,8 @@
       "units": {
         "en": "€"
       },
-      "decimals": 2
+      "decimals": 2,
+      "icon": "/assets/capabilities/invoice_eur.svg"
     },
     "reading_date": {
       "title": {
@@ -64,7 +66,8 @@
       "type": "string",
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor"
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/reading_date.svg"
     }
   },
   "drivers": [
