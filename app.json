@@ -1,0 +1,149 @@
+{
+  "id": "org.vdtech.eaudescollines",
+  "version": "0.1.0",
+  "sdk": 3,
+  "compatibility": ">=12.0.0",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Eau des Collines",
+    "fr": "Eau des Collines"
+  },
+  "description": {
+    "en": "Track water usage and invoices from imported meter readings",
+    "fr": "Suivez votre consommation et vos factures à partir de relevés importés"
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [],
+  "author": {
+    "name": "VDTech"
+  },
+  "brandColor": "#007989",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "capabilities": {
+    "daily_litres": {
+      "title": {
+        "en": "Daily usage",
+        "fr": "Consommation du jour"
+      },
+      "type": "number",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "L"
+      },
+      "decimals": 0
+    },
+    "invoice_eur": {
+      "title": {
+        "en": "Last invoice",
+        "fr": "Dernière facture"
+      },
+      "type": "number",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "€"
+      },
+      "decimals": 2
+    },
+    "reading_date": {
+      "title": {
+        "en": "Reading date",
+        "fr": "Date du relevé"
+      },
+      "type": "string",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  },
+  "drivers": [
+    {
+      "id": "meter",
+      "name": {
+        "en": "Water meter",
+        "fr": "Compteur d’eau"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "meter_water",
+        "daily_litres",
+        "invoice_eur",
+        "reading_date"
+      ],
+      "images": {
+        "small": "/drivers/meter/assets/images/small.png",
+        "large": "/drivers/meter/assets/images/large.png",
+        "xlarge": "/drivers/meter/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "snapshot",
+          "type": "text",
+          "label": {
+            "en": "Reading row or JSON",
+            "fr": "Ligne de relevé ou JSON"
+          },
+          "value": "",
+          "hint": {
+            "en": "Paste one real reading in m³ or JSON.",
+            "fr": "Collez un relevé réel en m³ ou du JSON."
+          }
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "actions": [
+      {
+        "id": "import_reading",
+        "title": {
+          "en": "Import a water reading",
+          "fr": "Importer un relevé"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=meter"
+          },
+          {
+            "name": "snapshot",
+            "type": "text",
+            "title": {
+              "en": "Reading row or JSON",
+              "fr": "Ligne de relevé ou JSON"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Import reading [[snapshot]]",
+          "fr": "Importer le relevé [[snapshot]]"
+        }
+      }
+    ]
+  }
+}
