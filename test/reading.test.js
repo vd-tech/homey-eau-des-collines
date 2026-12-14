@@ -45,3 +45,11 @@ test('manifest matches package and needs no privileged permissions', () => {
   assert.equal(manifest.version, require('../package.json').version);
   assert.deepEqual(manifest.permissions, []);
 });
+
+test('all custom readings have a packaged SVG icon', () => {
+  const fs = require('node:fs');
+  for (const { icon } of Object.values(require('../app.json').capabilities)) {
+    assert.match(icon, /^\/assets\/capabilities\/[a-z_]+\.svg$/);
+    assert.match(fs.readFileSync(__dirname + '/..' + icon, 'utf8'), /<svg\b/);
+  }
+});
