@@ -1,0 +1,10 @@
+[Unit]
+Description=Import Eau des Collines readings into Homey
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/edc-sync
+ExecStart=%h/.local/share/edc-sync/node companion/sync.js
+TimeoutStartSec=180
+UMask=0077
+NoNewPrivileges=yes

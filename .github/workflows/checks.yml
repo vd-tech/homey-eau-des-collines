@@ -21,6 +21,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: node --test
+      - run: node --check companion/sync.js
+      - run: npm audit --prefix companion --audit-level=high
       - run: npm ci --prefix .github/tools --ignore-scripts --no-audit
       - run: node .github/tools/validate.js
       - run: npm audit --prefix .github/tools --audit-level=high
