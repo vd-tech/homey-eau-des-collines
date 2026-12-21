@@ -1,1 +1,1 @@
-{"private":true,"name":"edc-local-sync","version":"0.1.0","dependencies":{"playwright-core":"1.66.0"}}
+{"private":true,"name":"edc-local-sync","version":"0.1.0","dependencies":{"playwright-core":"1.66.1"}}
